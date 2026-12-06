@@ -43,6 +43,9 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 pt-6 border-t border-vault-stone/15 flex items-center justify-between text-xs text-vault-taupe">
+        <span>Built by vishvajeetshukla</span>
+      </div>
     </footer>
   );
 }
