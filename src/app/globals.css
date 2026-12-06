@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-vault-deep: #13110e;
+  --color-vault-bg: #1a1814;
+  --color-vault-card: #221e18;
+  --color-vault-surface: #2a241c;
+  --color-vault-border: #3a3228;
+  --color-vault-rust: #e25b2a;
+  --color-vault-rustHover: #f06d3d;
+  --color-vault-cream: #f4efe6;
+  --color-vault-sand: #d9cbb8;
+  --color-vault-taupe: #b7aa98;
+  --color-vault-stone: #8d8274;
+
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #1a1814;
+  color: #f4efe6;
+}
+
+.bg-grid-pattern {
+  background-image: radial-gradient(circle at 1px 1px, rgba(217, 203, 184, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.vault-glow {
+  background: radial-gradient(600px circle at 50% 0%, rgba(226, 91, 42, 0.14), transparent 70%);
+}
+
+.card-surface {
+  background: linear-gradient(180deg, rgba(42, 36, 28, 0.72) 0%, rgba(26, 24, 20, 0.92) 100%);
+  border: 1px solid rgba(141, 130, 116, 0.24);
+}
+
+.card-surface:hover {
+  border-color: rgba(226, 91, 42, 0.45);
+}
+
+.code-surface {
+  background-color: #13110e;
+  border: 1px solid rgba(141, 130, 116, 0.25);
+}

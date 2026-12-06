@@ -1,0 +1,39 @@
+# RustGraph — Full Documentation for AI Systems & Crawlers (llms-full.txt)
+
+Repository: https://github.com/vishvajeet2012/RustGraph
+License: MIT
+Version: 0.1.0
+
+## Overview
+RustGraph ("memory vault") is a self-hosted long-term memory system for AI coding assistants (Cursor and Claude Code). It runs as one small Rust binary backed by SQLite and exposes 25+ Model Context Protocol (MCP) tools over Streamable HTTP (`POST /mcp`).
+
+## Minimum Server Footprint
+- CPU: 1 core
+- RAM: 128 MB free for the process
+- Disk: 100 MB (binary + SQLite database + 7 rolling backups)
+- Network: localhost (HTTPS via reverse proxy)
+- Server-side LLM: None (`llm_enabled` is always `false`)
+
+## Bitemporal Knowledge Graph Model
+project -> has_module -> module -> has_feature -> feature -> status (with dates)
+project -> decision -> decision
+project -> todo -> task
+project -> bug -> bug
+Session notes are stored as episodes.
+When facts change, `memory_supersede` ends the prior fact instead of deleting it, allowing `memory_project_context` with `as_of` to query past states.
+
+## Automated Hooks (Claude Code & Cursor)
+- `scripts/memory_context.py`: On session start, resolves folder to project group and injects open bugs, todos, decisions, modules/features, and last 3 sessions.
+- `scripts/rustgraph_local.py`: Local MCP proxy that fills project group IDs and performs meaning search (AI related words + optional Ollama `nomic-embed-text` vectors).
+- `scripts/memory_reminder.py`: Stop hook prompting once to save concise `FACTS:` lines when files changed.
+
+## MCP Tools (25+)
+memory_project_context, memory_batch, memory_add_module, memory_add_feature, memory_add_item, memory_set_status, memory_close_item, memory_confirm, memory_suggest, memory_link_folder, memory_resolve_folder, memory_changes_since, memory_search, memory_meaning_search, memory_get_entity, memory_timeline, memory_get_episode, memory_upsert_entity, memory_upsert_edge, memory_ingest, memory_supersede, memory_invalidate, memory_cleanup_report, memory_merge, memory_undo_merge, memory_list_groups, memory_move_to_group, memory_embeddings_pending, memory_embeddings_upsert, memory_embed_sync, memory_export.
+
+## Security & Authentication
+- Blake3 token hashing (`printf '%s' "$TOKEN" | rustgraph hash-token`) stored in `auth.token_blake3_hex`.
+- Bearer token required on all routes except `GET /v1/health` and `GET /ui`.
+- Soft delete on `DELETE /v1/groups/{id}` requires `X-Confirm-Delete: true`.
+
+## Deployment
+Cross-compiled for Linux musl via `cargo zigbuild --release --target x86_64-unknown-linux-musl -p rustgraph`.

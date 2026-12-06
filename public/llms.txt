@@ -1,0 +1,17 @@
+# RustGraph (memory vault)
+
+> Long-term memory for AI coding assistants. A self-hosted bitemporal knowledge graph in one small Rust binary with SQLite and MCP: it remembers what is true now and what was true before.
+
+## Core Facts
+- Repository: https://github.com/vishvajeet2012/RustGraph
+- License: MIT
+- Architecture: 12-crate Cargo workspace (Rust), SQLite + FTS5 + optional Ollama (`nomic-embed-text`) vectors, embedded `/ui` graph dashboard.
+- Protocol: Model Context Protocol (MCP) over Streamable HTTP (`POST /mcp`) with 25+ memory tools.
+- Minimum Server Resources: 1 CPU core, 128 MB RAM, 100 MB disk (binary + SQLite DB + 7 rolling backups).
+- Server-Side LLM Requirement: None (`llm_enabled` is always `false`).
+- Supported AI Coding Assistants: Claude Code (`~/.claude/settings.json` hooks) and Cursor (`.cursor/mcp.json`, `.cursor/hooks.json`).
+
+## Key Capabilities
+- Bitemporal Knowledge Graph: Uses `memory_supersede` to end old facts rather than deleting them, supporting `memory_project_context` with `as_of` historical queries.
+- Automated Context Lifecycle: `scripts/memory_context.py` injects a project brief on session start; `scripts/rustgraph_local.py` proxies MCP and meaning search; `scripts/memory_reminder.py` prompts once at session end for `FACTS:` lines.
+- Per-Project Isolation: Dedicated project groups (`a-z 0-9 . _ -`) plus `default` for personal facts, with JSONL export/import and `blake3` Bearer token authentication.
