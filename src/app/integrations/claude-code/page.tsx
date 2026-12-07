@@ -28,12 +28,12 @@ export default function ClaudeCodeIntegrationPage() {
             <article className="card-surface rounded-2xl p-5 space-y-2">
               <code className="font-mono text-xs text-vault-rust">scripts/memory_context.py</code>
               <h3 className="font-display text-lg font-bold text-vault-cream">Session Start Brief</h3>
-              <p className="text-sm text-vault-taupe">Matches the active directory to a project group and injects open bugs, todos, decisions, every module/feature status, and the last 3 sessions.</p>
+              <p className="text-sm text-vault-taupe">Matches the active directory to a project group and injects per-module open bugs, todos, and tests (plus Unsorted fallback), the 8 newest decisions, every module/feature status, and the last 3 sessions.</p>
             </article>
             <article className="card-surface rounded-2xl p-5 space-y-2">
               <code className="font-mono text-xs text-vault-rust">scripts/memory_reminder.py</code>
               <h3 className="font-display text-lg font-bold text-vault-cream">Stop Hook (FACTS: Only)</h3>
-              <p className="text-sm text-vault-taupe">If files changed after the last memory update, asks once to save structured <code className="font-mono text-vault-sand">FACTS:</code> lines—never raw transcripts and never a second LLM call.</p>
+              <p className="text-sm text-vault-taupe">If project files changed after the last memory update, asks once for structured <code className="font-mono text-vault-sand">FACTS:</code> lines (<code className="font-mono text-vault-sand">decision</code>, <code className="font-mono text-vault-sand">todo</code>, <code className="font-mono text-vault-sand">bug</code>, <code className="font-mono text-vault-sand">test</code> with optional <code className="font-mono text-vault-sand">module=</code>, <code className="font-mono text-vault-sand">feature=</code>, <code className="font-mono text-vault-sand">project=</code>). Ignores scratchpad edits and skips blocking if the vault is unreachable.</p>
             </article>
           </div>
         </section>
@@ -43,8 +43,9 @@ export default function ClaudeCodeIntegrationPage() {
           <CopyCodeBlock
             title="FACTS: capture format"
             code={`FACTS:
-decision | token-auth | Store only blake3 token digest in auth.token_blake3_hex
-bug      | fix-14     | Resolved SQLite migration LF line-ending check`}
+decision | token-auth | module=api | Store only blake3 token digest in auth.token_blake3_hex
+bug      | fix-14     | module=storage | Close pooled connection after a failed batch transaction
+test     | hook-suite | module=scripts | Verified FACTS parser, URL password guard, and vault-down bypass`}
           />
           <p className="text-sm text-vault-taupe">
             After running <code className="font-mono text-vault-sand">python scripts/install_user.py</code>, start a brand-new Claude Code chat so it loads the full 25+ MCP tool list.

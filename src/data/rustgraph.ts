@@ -132,15 +132,15 @@ export const LIFECYCLE_STEPS: LifecycleStep[] = [
     file: "scripts/memory_context.py",
     shortTitle: "Auto-Inject Project Brief",
     shortDesc:
-      "Matches your folder to a project group and injects open bugs, todos, decisions, modules, and the last 3 sessions.",
+      "Matches your folder to a project group and injects per-module open bugs, todos, tests, the 8 newest decisions, and the last 3 sessions.",
     panelTitle: "Session Start -> Context Injection",
     progressX: 170,
     code: `# Triggered automatically on new Claude Code / Cursor session
 1. Resolve workspace folder -> project group ("rustgraph")
 2. Fetch memory_project_context(group_id="rustgraph")
 3. Inject compact brief into system context:
-   - Open bugs & active todos
-   - Architectural decisions (valid_now)
+   - Per-module open bugs, todos & tests (with Unsorted fallback)
+   - 8 newest architectural decisions (valid_now)
    - Every module & feature status
    - Last 3 session episodes`,
     note: "Graph schema: project -> has_module -> module -> has_feature -> feature -> status (with dates)",
@@ -165,15 +165,15 @@ POST http://127.0.0.1:8080/mcp  (Authorization: Bearer <token>)
     file: "scripts/memory_reminder.py",
     shortTitle: "Structured FACTS: Capture Only",
     shortDesc:
-      "If files changed since the last update, prompts once to record concise FACTS: lines—never bloated chat logs.",
+      "If project files changed, prompts once for concise FACTS: lines (with optional module=, feature=, project= fields) and never blocks if the vault is down.",
     panelTitle: "Session Stop -> Structured FACTS: Reminder",
     progressX: 495,
-    code: `# Triggered once before the AI finishes if files were modified
+    code: `# Triggered once before the AI finishes if project files were modified
 FACTS:
-decision | auth-hash | Store only blake3 token digests in auth.token_blake3_hex
-feature  | mcp-http  | Streamable HTTP POST /mcp supports 25+ memory tools
-episode  | session   | Updated landing page & verified SQLite migrations`,
-    note: "Stores only concise FACTS: lines—never raw transcripts and never calls a second LLM.",
+decision | auth-hash | module=api | Store only blake3 digests in auth.token_blake3_hex
+test     | hook-suite| module=scripts | Verified FACTS parser & vault-down bypass
+todo     | mcp-docs  | feature=docs | Document allow_secret flag on write tools`,
+    note: "Stores only concise FACTS: lines—never raw transcripts, ignores scratchpad edits, and never calls a second LLM.",
   },
 ];
 
@@ -189,7 +189,7 @@ export const MCP_TOOLS: McpToolItem[] = [
   { name: "memory_batch", cat: "write", desc: "Execute multiple graph writes in a single atomic SQLite transaction (all or nothing)." },
   { name: "memory_add_module", cat: "write", desc: "Register a new codebase module under the active project in one MCP call." },
   { name: "memory_add_feature", cat: "write", desc: "Attach a feature with its current status and timestamp to a project module." },
-  { name: "memory_add_item", cat: "write", desc: "Record a project todo, bug, or architectural decision in one call." },
+  { name: "memory_add_item", cat: "write", desc: "Record a todo, bug, architectural decision, or test result, optionally scoped to module_id or feature_id." },
   { name: "memory_upsert_entity", cat: "write", desc: "Create or update a graph entity node with normalized naming." },
   { name: "memory_upsert_edge", cat: "write", desc: "Create or update a typed relationship edge between two entities." },
   { name: "memory_ingest", cat: "write", desc: "Store a structured session note as an episode in the vault." },

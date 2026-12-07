@@ -35,9 +35,10 @@ export default function ArchitecturePage() {
           <CopyCodeBlock
             title="Project memory topology"
             code={`project ─has_module→ module ─has_feature→ feature ─status→ (current state, with dates)
+project / module / feature ─todo→ task
+project / module / feature ─bug→  bug
+project / module / feature ─test→ test result
 project ─decision→   decision
-project ─todo→       task
-project ─bug→        bug
 session notes are stored as episodes`}
           />
           <p className="text-sm text-vault-taupe leading-relaxed">
